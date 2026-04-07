@@ -1,29 +1,37 @@
+require("dotenv").config();
+
 const express = require("express");
 const axios = require("axios");
 const cors = require("cors");
-require("dotenv").config();
+const path = require("path");
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 🔥 META CONFIG
+// 🔐 ENV VARIABLES
 const PIXEL_ID = process.env.PIXEL_ID;
 const ACCESS_TOKEN = process.env.ACCESS_TOKEN;
-
-// ✅ SUBSCRIBE EVENT API
+app.use(express.static(path.join(__dirname, "public")));
+// ✅ ROUTE
 app.post("/track-subscribe", async (req, res) => {
   try {
     const { userAgent, fbp, fbc, eventID } = req.body;
+
+    // ✅ Get real IP (important for match quality)
+    const ip =
+      req.headers["x-forwarded-for"]?.split(",")[0] ||
+      req.socket.remoteAddress;
 
     const payload = {
       data: [
         {
           event_name: "Subscribe",
           event_time: Math.floor(Date.now() / 1000),
-          event_id: eventID, // 🔥 IMPORTANT (deduplication)
+          event_id: eventID, // 🔥 deduplication
           action_source: "website",
           user_data: {
             client_user_agent: userAgent,
+            client_ip_address: ip, // 🔥 improves score
             fbp: fbp,
             fbc: fbc
           }
@@ -43,7 +51,7 @@ app.post("/track-subscribe", async (req, res) => {
 
     res.json({
       success: true,
-      message: "Event sent successfully"
+      message: "Event tracked successfully"
     });
 
   } catch (err) {
@@ -58,7 +66,7 @@ app.post("/track-subscribe", async (req, res) => {
 
 // ✅ TEST ROUTE
 app.get("/", (req, res) => {
-  res.send("Server is running 🚀");
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
 // 🚀 START SERVER
