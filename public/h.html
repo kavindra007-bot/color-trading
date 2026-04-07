@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>91 Club Community</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#fff;color:#222;overflow-x:hidden}
+
+/* HEADER */
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 10%;background:#fff;
+border-bottom:2px solid #f1f1f1;
+position:sticky;top:0;z-index:999;
+}
+
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:45px;height:45px;border-radius:50%}
+.logo span{font-weight:700;font-size:20px;color:#e60023}
+
+/* BUTTON */
+/* BUTTON - WHATSAPP STYLE */
+.join-btn{
+padding:12px 28px;
+border-radius:40px;
+border:none;
+cursor:pointer;
+font-weight:600;
+background:#25D366; /* WhatsApp Green */
+color:#fff;
+transition:.3s;
+display:inline-flex;
+align-items:center;
+gap:8px;
+}
+
+/* Hover Effect */
+.join-btn:hover{
+background:#1ebe5d;
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(37,211,102,0.5);
+}
+
+/* LARGE BUTTON */
+.join-large{
+padding:16px 40px;
+font-size:18px;
+}
+
+/* OPTIONAL: WhatsApp Icon inside button */
+.join-btn::before{
+content:"📱";
+font-size:16px;
+}
+
+/* HERO */
+.hero{
+min-height:90vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+padding:20px;background:#fff5f6;
+}
+.hero h1{font-size:48px;color:#e60023}
+.hero p{margin-top:15px;opacity:.8;max-width:600px}
+.channel-logo{
+width:120px;margin:20px 0;border-radius:50%;
+box-shadow:0 0 20px rgba(230,0,35,0.4);
+}
+.hero-buttons{
+margin-top:30px;display:flex;flex-wrap:wrap;
+gap:15px;justify-content:center;
+}
+.join-large{padding:16px 40px;font-size:18px}
+
+/* SECTION */
+.section{padding:80px 10%}
+.section h2{text-align:center;margin-bottom:40px;font-size:36px;color:#e60023}
+
+/* FEATURES */
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+.card{
+background:#fff;padding:25px;border-radius:16px;
+border:1px solid #eee;transition:.3s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 25px rgba(0,0,0,.1)}
+.card h3{color:#e60023}
+
+/* AUTO SLIDER */
+.slider{overflow:hidden;margin-top:30px}
+.slider-track{
+display:flex;gap:20px;
+animation:scroll 20s linear infinite;
+}
+.slide{min-width:220px;position:relative}
+.slide img{
+width:100%;border-radius:12px;
+border:3px solid #e60023;
+cursor:pointer;filter:blur(6px);
+transition:.3s;
+}
+.slide span{
+position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+background:#e60023;color:#fff;
+padding:5px 12px;border-radius:20px;
+font-size:12px;
+}
+
+/* PAUSE ON HOVER */
+.slider:hover .slider-track{
+animation-play-state:paused;
+}
+
+/* LOOP ANIMATION */
+@keyframes scroll{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+/* REVIEWS */
+.reviews{
+margin-top:40px;display:flex;flex-wrap:wrap;
+justify-content:center;gap:20px;
+}
+.review-box{
+background:#fff;padding:20px;border-radius:12px;
+border:1px solid #eee;max-width:280px;
+transition:.3s;
+}
+.review-box:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,.1)}
+.review-box span{display:block;margin-top:10px;color:#e60023;font-weight:600}
+
+/* FULL IMAGE VIEW */
+#fullView{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.9);
+display:none;justify-content:center;align-items:center;
+z-index:9999;
+}
+#fullView img{
+max-width:90%;max-height:90%;border-radius:10px;
+}
+
+/* FLOAT WHATSAPP */
+.whatsapp-float{
+position:fixed;bottom:20px;right:20px;
+width:65px;height:65px;border-radius:50%;
+background:#25D366;display:flex;
+align-items:center;justify-content:center;
+cursor:pointer;z-index:999;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+animation:pulse 1.8s infinite;
+}
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+/* CTA */
+.cta-section{
+text-align:center;padding:100px 20px;
+background:#e60023;color:#fff;
+}
+
+footer{
+text-align:center;padding:20px;
+background:#fafafa;color:#666;
+}
+</style> 
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '1260177555530078');
+
+// 🔥 Important Events
+fbq('track', 'PageView');
+fbq('track', 'ViewContent'); // add this
+</script>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1260177555530078&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
+
+</head>
+
+
+<body>
+
+<header>
+<div class="logo">
+<img src="k.png">
+<span>91 Club Prediction</span>
+</div>
+
+<button class="join-btn" onclick="joinWhatsApp()">Chat on WhatsApp</button>
+</header>
+
+<section class="hero">
+<h1>91 Club Smart Community 🎯</h1>
+<img src="back.jpeg" class="channel-logo">
+
+<p>
+Understand patterns, timing strategies and improve your decision making with structured insights.
+</p>
+
+<div class="hero-buttons">
+<button class="join-btn join-large" onclick="joinWhatsApp()">Chat with Pro Trader 🚀</button>
+<button class="join-btn join-large" onclick="joinWhatsApp()">Get Full Details</button>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+<h2>Why Users Join 💡</h2>
+
+<div class="features">
+<div class="card"><h3>Pattern Understanding</h3><p>Stop guessing, start understanding.</p></div>
+<div class="card"><h3>Timing Insights</h3><p>Better timing = better decisions.</p></div>
+<div class="card"><h3>WhatsApp Support</h3><p>Instant help and guidance.</p></div>
+<div class="card"><h3>Community Learning</h3><p>Learn from real users.</p></div>
+</div>
+</section>
+
+<!-- PROOF -->
+<section class="section">
+<h2>Live User Proof 💬</h2>
+
+<div class="slider">
+<div class="slider-track">
+
+<!-- ORIGINAL -->
+<div class="slide"><img src="4.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+<div class="slide"><img src="5.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+<div class="slide"><img src="6.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+<div class="slide"><img src="7.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+<div class="slide"><img src="8.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+
+<!-- DUPLICATE FOR LOOP -->
+<div class="slide"><img src="4.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+<div class="slide"><img src="5.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+<div class="slide"><img src="6.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+<div class="slide"><img src="7.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+<div class="slide"><img src="8.jpeg" onclick="openFull(this)"><span>Tap</span></div>
+
+</div>
+</div>
+
+<div class="reviews">
+<div class="review-box"><p>💬 "Very easy to understand system."</p><span>— Rahul ⭐⭐⭐⭐⭐</span></div>
+<div class="review-box"><p>💬 "Good guidance and support."</p><span>— Amit ⭐⭐⭐⭐⭐</span></div>
+<div class="review-box"><p>💬 "Helped me avoid mistakes."</p><span>— Suresh ⭐⭐⭐⭐⭐</span></div>
+</div>
+
+<br>
+<div style="text-align:center;">
+<button class="join-btn join-large" onclick="joinWhatsApp()">Unlock Access 🔓</button>
+</div>
+</section>
+
+<!-- FULL IMAGE -->
+<div id="fullView" onclick="closeFull()">
+<img id="fullImg">
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+<h2>Don't Miss Out ⏳</h2>
+<p>Limited access — connect now.</p>
+<br>
+<button class="join-btn join-large" onclick="joinWhatsApp()">Chat Now</button>
+</section>
+
+<footer>© 2026 91 Club</footer>
+
+<!-- FLOAT -->
+<div class="whatsapp-float" onclick="joinWhatsApp()">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" width="30">
+</div>
+
+<script>
+
+ 
+</script>
+
+</body>
+</html>

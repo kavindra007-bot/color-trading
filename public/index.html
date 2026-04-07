@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>VIP Trading Community</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* 91 CLUB STYLE COLORS */
+body{
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:#fff;
+}
+
+.container{
+  width:100%;
+  max-width:100%;
+  padding:16px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  color:#00ff9d;
+  font-size:16px;
+}
+
+.logo img{
+  width:28px;
+  height:28px;
+  border-radius:6px;
+}
+
+.hero{
+  text-align:center;
+  margin-top:10px;
+}
+
+.hero h1{
+  font-size:22px;
+  line-height:1.3;
+  background:linear-gradient(90deg,#00ff9d,#00c3ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  margin-top:8px;
+  font-size:13px;
+  opacity:0.85;
+}
+
+.join-img{
+  width:100%;
+  border-radius:12px;
+  margin:15px 0;
+}
+
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:40px;
+  font-weight:700;
+  font-size:15px;
+  background:linear-gradient(135deg,#00ff9d,#00c3ff);
+  color:#000;
+  box-shadow:0 0 15px rgba(0,255,157,0.6);
+  margin-top:10px;
+}
+
+.members{
+  text-align:center;
+  margin-top:6px;
+  font-size:12px;
+  opacity:.7;
+}
+
+.features{
+  margin-top:15px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.feature{
+  background:rgba(0,255,157,0.08);
+  padding:10px;
+  border-radius:8px;
+  border:1px solid rgba(0,255,157,0.3);
+  font-size:13px;
+}
+
+.urgency{
+  margin-top:12px;
+  color:#00ff9d;
+  font-weight:600;
+  text-align:center;
+  font-size:13px;
+}
+
+.card{
+  margin-top:15px;
+  padding:15px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.05);
+  text-align:center;
+  box-shadow:0 0 15px rgba(0,255,157,0.2);
+}
+
+.card h3{
+  font-size:16px;
+}
+
+.card p{
+  font-size:13px;
+  margin-top:5px;
+  opacity:.8;
+}
+
+</style>
+
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '4449003502090016');
+fbq('track', 'PageView');
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+<img src="k.png">
+<span>91 Club VIP</span>
+</div>
+
+<div class="hero">
+<h1>91 Club Prediction 🚀</h1>
+<p>Daily signals + winning strategy for consistent profit</p>
+</div>
+
+<img src="h.png" class="join-img">
+
+<button class="btn" onclick="joinNow()"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" style="width:18px;height:18px;"> Join Telegram</button>
+
+<div class="members">👥 3,000+ Members</div>
+
+<div class="features">
+<div class="feature">✔ Easy for Beginners</div>
+<div class="feature">✔ Daily Accurate Signals</div>
+<div class="feature">✔ Live Support</div>
+<div class="feature">✔ Instant Updates</div>
+</div>
+
+<div class="urgency">⚠️ Limited Seats</div>
+
+<div class="card">
+<h3>Free VIP Access</h3>
+<p>Join now & start earning today</p>
+<button class="btn" onclick="joinNow()"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" style="width:18px;height:18px;"> Join Now</button>
+</div>
+
+</div>
+
+<script>
+const TELEGRAM_LINK = "https://t.me/+azcJYB8DTz44YzNl";
+
+// Get cookies (_fbp, _fbc)
+function getCookie(name) {
+  let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+  return match ? match[2] : "";
+}
+
+function joinNow(){
+
+  // ✅ Create unique event ID (for deduplication)
+  const eventID = Date.now().toString();
+
+  // ✅ FIRE PIXEL EVENT (VERY IMPORTANT)
+  if (typeof fbq !== "undefined") {
+    fbq('track', 'Subscribe', {
+      content_name: 'Telegram Join'
+    }, {
+      eventID: eventID
+    });
+  }
+
+  // ✅ SEND TO BACKEND (CAPI)
+  fetch("http://localhost:3000/track-subscribe", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      userAgent: navigator.userAgent,
+      fbp: getCookie('_fbp'),
+      fbc: getCookie('_fbc'),
+      eventID: eventID
+    })
+  });
+
+  // ✅ INSTANT REDIRECT
+  window.location.href = TELEGRAM_LINK;
+}
+</script>
+
+</body>
+</html>
